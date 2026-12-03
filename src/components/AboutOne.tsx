@@ -42,9 +42,10 @@ const AboutOne: FC = () => {
                   A COMMITMENT
 TO QUALITY HOSPITALITY.
                 </h6>
-                <h2 className='section-title fw-normal tw-mb-7 tw-char-animation'>
-                  Luxury, Comfort &amp; Hospitality – Reasons to Stay With Us
-                </h2>
+                <h1 className='section-title fw-normal tw-mb-7 tw-char-animation'>
+                  {/* Luxury, Comfort &amp; Hospitality – Reasons to Stay With Us */}
+                  Best Hotel in Patia, Bhubaneswar - Rooms Near KIIT and Infocity
+                </h1>
                 <p className='tw-text-lg'>
                  Welcome to ABB Hotel, your trusted destination for a comfortable stay in Patia,
 Bhubaneswar. With warm hospitality, clean rooms, reasonable pricing and helpful staff,
