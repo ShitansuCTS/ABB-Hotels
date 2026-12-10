@@ -10820,3 +10820,1058 @@ input:focus, input:focus-visible {
     padding: 20px;
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   ABB HOTEL - PREMIUM GALLERY PAGE
+========================================= */
+
+.abb-gallery {
+  --abb-primary: #a77b4d;
+  --abb-dark: #25221e;
+  --abb-muted: #77736d;
+  --abb-bg: #f8f7f4;
+  --abb-white: #ffffff;
+
+  background: var(--abb-white);
+  color: var(--abb-dark);
+  font-family: inherit;
+  overflow: hidden;
+}
+
+.abb-gallery * {
+  box-sizing: border-box;
+}
+
+
+
+
+/* INTRO */
+
+.gallery-intro {
+  padding-top: 50px;
+  display: grid;
+  justify-content: center;
+}
+
+
+.gallery-intro h2 span {
+  color: #cf8d10;
+}
+
+
+
+
+
+/* CATEGORY FILTERS */
+
+.gallery-main {
+  padding-bottom: 100px;
+}
+
+.gallery-filter-wrapper {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1px solid #eeece8;
+  border-bottom: 1px solid #eeece8;
+  backdrop-filter: blur(12px);
+  margin-bottom: 40px;
+}
+
+.gallery-filters {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0;
+  justify-content: center;
+}
+
+.gallery-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-filter {
+  flex: 0 0 auto;
+  position: relative;
+  background: transparent;
+  border: none;
+  padding: 21px 0;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: #777;
+  cursor: pointer;
+  transition: color 0.25s ease;
+  white-space: nowrap;
+}
+
+.gallery-filter:hover,
+.gallery-filter.active {
+  color: #cf8d10;
+}
+
+.gallery-filter.active::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #cf8d10;
+}
+
+
+
+
+
+/* MASONRY GRID */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 240px;
+  grid-auto-flow: dense;
+  gap: 20px;
+}
+
+.gallery-card {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: #e8e4de;
+  text-align: left;
+  cursor: pointer;
+  isolation: isolate;
+}
+
+.gallery-card-large {
+  grid-row: span 2;
+}
+
+.gallery-card-tall {
+  grid-row: span 2;
+}
+
+.gallery-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.gallery-card:hover img {
+  transform: scale(1.055);
+}
+
+.gallery-card-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  padding: 25px;
+  background: linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.76),
+    rgba(0, 0, 0, 0.03) 65%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.gallery-card:hover .gallery-card-overlay,
+.gallery-card:focus-visible .gallery-card-overlay {
+  opacity: 1;
+}
+
+.gallery-card-info span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #cf8d10;
+  margin-bottom: 9px;
+}
+
+
+
+.gallery-view-icon {
+  width: 37px;
+  height: 37px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.gallery-empty {
+  text-align: center;
+  padding: 70px 20px;
+  color: var(--abb-muted);
+}
+
+
+
+/* LIGHTBOX */
+
+.gallery-lightbox {
+  position: fixed;
+  z-index: 99999;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 80px;
+  background: rgba(12, 11, 10, 0.96);
+}
+
+.lightbox-content {
+  max-width: 1000px;
+  max-height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lightbox-content img {
+  max-width: 100%;
+  max-height: calc(100vh - 170px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.lightbox-caption {
+  width: 100%;
+  text-align: center;
+  color: #fff;
+  padding-top: 18px;
+}
+
+.lightbox-caption span {
+  font-size: 10px;
+  color: #cf8d10;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.lightbox-caption h3 {
+  font-weight: 400;
+  font-size: 22px;
+  margin: 8px 0;
+}
+
+
+
+.lightbox-close,
+.lightbox-nav {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border: 0;
+  color: #fff;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox-close {
+  top: 20px;
+  right: 30px;
+  font-size: 38px;
+  width: 45px;
+  height: 45px;
+}
+
+.lightbox-nav {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  font-size: 34px;
+  transition: background 0.25s ease;
+}
+
+.lightbox-nav:hover {
+  background: var(--abb-primary);
+  border-color: var(--abb-primary);
+}
+
+.lightbox-prev {
+  left: 25px;
+}
+
+.lightbox-next {
+  right: 25px;
+}
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 991px) {
+  
+
+  .gallery-hero {
+    min-height: 380px;
+  }
+
+  .gallery-intro {
+    gap: 35px;
+    padding-top: 50px;
+  }
+
+  .gallery-filters {
+    gap: 27px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 220px;
+    gap: 15px;
+  }
+
+  .gallery-main {
+    padding-bottom: 75px;
+  }
+
+  .gallery-cta {
+    padding: 80px 20px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  
+
+  .gallery-hero {
+    min-height: 340px;
+    background-position: center;
+  }
+
+  .gallery-hero-content {
+    padding: 70px 0;
+  }
+
+  .gallery-hero h1 {
+    font-size: 43px;
+    margin: 15px 0;
+  }
+
+  .gallery-hero p {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .gallery-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .gallery-breadcrumb {
+    margin-top: 22px;
+  }
+
+  .gallery-intro {
+    padding-top: 30px;
+  }
+
+  .gallery-intro h2 {
+    font-size: 38px;
+  }
+
+  
+
+  .gallery-filter-wrapper {
+    margin-left: -16px;
+    margin-right: -16px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .gallery-filters {
+    gap: 25px;
+  }
+
+  .gallery-filter {
+    padding: 17px 0;
+    font-size: 12px;
+  }
+
+
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 155px;
+    gap: 10px;
+  }
+
+  .gallery-card-overlay {
+    padding: 12px;
+    opacity: 1;
+    background: linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.75),
+      transparent 80%
+    );
+  }
+
+  .gallery-card-info span {
+    font-size: 8px;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+  }
+
+  .gallery-card-info h4 {
+    font-size: 15px;
+    line-height: 1.3;
+  }
+
+  .gallery-view-icon {
+    width: 27px;
+    height: 27px;
+    font-size: 14px;
+  }
+
+  .gallery-card:hover img {
+    transform: none;
+  }
+
+  .gallery-main {
+    padding-bottom: 55px;
+  }
+
+  .gallery-cta {
+    padding: 65px 20px;
+  }
+
+  .gallery-cta h2 {
+    font-size: 38px;
+  }
+
+  .gallery-cta p {
+    font-size: 13px;
+  }
+
+  .gallery-cta-btn {
+    padding: 14px 20px;
+  }
+
+  .gallery-lightbox {
+    padding: 55px 15px;
+  }
+
+  .lightbox-content img {
+    max-height: calc(100vh - 190px);
+    width: 100%;
+    object-fit: contain;
+  }
+
+  .lightbox-close {
+    top: 10px;
+    right: 12px;
+  }
+
+  .lightbox-nav {
+    top: auto;
+    bottom: 20px;
+    transform: none;
+    width: 40px;
+    height: 40px;
+    font-size: 27px;
+  }
+
+  .lightbox-prev {
+    left: 25px;
+  }
+
+  .lightbox-next {
+    right: 25px;
+  }
+
+  .lightbox-caption h3 {
+    font-size: 18px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .gallery-grid {
+    grid-auto-rows: 135px;
+    gap: 8px;
+  }
+
+  .gallery-card-info h4 {
+    font-size: 13px;
+  }
+
+  .gallery-card-overlay {
+    padding: 9px;
+  }
+
+  .gallery-intro h2 {
+    font-size: 33px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+.gallery-filter:focus-visible,
+.gallery-card:focus-visible,
+.gallery-cta-btn:focus-visible,
+.lightbox-close:focus-visible,
+.lightbox-nav:focus-visible {
+  outline: 2px solid var(--abb-primary);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .abb-gallery *,
+  .abb-gallery *::before,
+  .abb-gallery *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   ABB HOTEL FAQ SECTION
+========================================= */
+
+.abb-faq-section {
+  --faq-navy: #18283d;
+  --faq-gold: rgb(207, 141, 16);
+  --faq-bg: #fff;
+  --faq-text: #6f737b;
+  --faq-border: #e6e0d6;
+
+  width: 100%;
+  padding: 100px 20px;
+  background: var(--faq-bg);
+  overflow: hidden;
+}
+
+.abb-faq-container {
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 75px;
+  align-items: start;
+}
+
+/* =========================================
+   LEFT CONTENT
+========================================= */
+
+.abb-faq-intro {
+  position: sticky;
+  top: 100px;
+}
+
+.abb-faq-intro h2 {
+  color: var(--faq-navy);
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 1.2;
+  font-weight: 600;
+  margin: 0 0 22px;
+  letter-spacing: -1.5px;
+}
+
+.abb-faq-intro h2 span {
+  display: block;
+  color: var(--faq-gold);
+}
+
+.abb-faq-description {
+  max-width: 420px;
+  color: var(--faq-text);
+  font-size: 15px;
+  line-height: 1.9;
+  margin: 0 0 35px;
+}
+
+/* Contact Box */
+
+.abb-faq-contact {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--faq-border);
+  background: #fff;
+  margin-bottom: 28px;
+}
+
+.abb-faq-contact-icon {
+  flex-shrink: 0;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--faq-navy);
+  color: #fff;
+  font-size: 23px;
+  border-radius: 50%;
+}
+
+.abb-faq-contact h4 {
+  color: var(--faq-navy);
+  font-size: 15px;
+  margin: 0 0 5px;
+  font-weight: 600;
+}
+
+.abb-faq-contact p {
+  color: var(--faq-text);
+  font-size: 13px;
+  margin: 0 0 5px;
+}
+
+.abb-faq-contact a {
+  color: var(--faq-gold);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.abb-faq-contact a:hover {
+  color: var(--faq-navy);
+}
+
+/* Book Button */
+
+.abb-faq-book-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+  padding: 16px 25px;
+  background: var(--faq-navy);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.abb-faq-book-btn:hover {
+  background: var(--faq-gold);
+  color: #fff;
+}
+
+.abb-faq-book-btn span {
+  font-size: 17px;
+}
+
+/* =========================================
+   FAQ ACCORDION
+========================================= */
+
+.abb-faq-list {
+  width: 100%;
+  border-top: 1px solid var(--faq-border);
+}
+
+.abb-faq-item {
+  border-bottom: 1px solid var(--faq-border);
+  transition: background 0.3s ease;
+}
+
+.abb-faq-item.active {
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.abb-faq-question {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+  gap: 15px;
+  padding: 24px 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.abb-faq-number {
+  color: var(--faq-gold);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.abb-faq-question-text {
+  color: var(--faq-navy);
+  font-size: 18px;
+  line-height: 1.6;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.abb-faq-item.active .abb-faq-question-text {
+  color: var(--faq-gold);
+}
+
+.abb-faq-icon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--faq-border);
+  border-radius: 50%;
+  color: var(--faq-gold);
+  font-size: 22px;
+  font-weight: 300;
+  transition: all 0.3s ease;
+}
+
+.abb-faq-item.active .abb-faq-icon {
+  background: var(--faq-gold);
+  border-color: var(--faq-gold);
+  color: #fff;
+}
+
+/* Answer Animation */
+
+.abb-faq-answer-wrapper {
+  display: grid;
+  transition: grid-template-rows 0.35s ease;
+}
+
+.abb-faq-answer-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.abb-faq-answer-inner p {
+  color: var(--faq-text);
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 0;
+  padding: 0 70px 24px 75px;
+}
+
+/* Keyboard Accessibility */
+
+.abb-faq-question:focus-visible,
+.abb-faq-book-btn:focus-visible {
+  outline: 2px solid var(--faq-gold);
+  outline-offset: 4px;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 991px) {
+  .abb-faq-section {
+    padding: 75px 20px;
+  }
+
+  .abb-faq-container {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .abb-faq-intro {
+    position: relative;
+    top: auto;
+  }
+
+  .abb-faq-description {
+    max-width: 600px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 576px) {
+  .abb-faq-section {
+    padding: 55px 16px;
+  }
+
+  .abb-faq-container {
+    gap: 35px;
+  }
+
+
+  .abb-faq-intro h2 {
+    font-size: 34px;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+
+  .abb-faq-description {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+  }
+
+  .abb-faq-contact {
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .abb-faq-contact-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .abb-faq-question {
+    grid-template-columns: 25px 1fr 30px;
+    gap: 10px;
+    padding: 19px 8px;
+  }
+
+  .abb-faq-number {
+    font-size: 11px;
+  }
+
+  .abb-faq-question-text {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .abb-faq-icon {
+    width: 27px;
+    height: 27px;
+    font-size: 19px;
+  }
+
+  .abb-faq-answer-inner p {
+    font-size: 13px;
+    line-height: 1.8;
+    padding: 0 35px 20px 43px;
+  }
+
+  .abb-faq-book-btn {
+    padding: 14px 20px;
+    font-size: 12px;
+  }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .abb-faq-section *,
+  .abb-faq-section *::before,
+  .abb-faq-section *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   FAQ INTRO INFORMATION
+========================================= */
+
+.abb-faq-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 20px;
+  background: #fff;
+  border-left: 3px solid #a48248;
+  margin-bottom: 20px;
+}
+
+.abb-faq-info-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f7f5f0;
+  color: #a48248;
+}
+
+.abb-faq-info h4,
+.abb-faq-highlight h4 {
+  color: #18283d;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 7px;
+}
+
+.abb-faq-info p,
+.abb-faq-highlight p {
+  color: #6f737b;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* =========================================
+   FAQ HIGHLIGHT
+========================================= */
+
+.abb-faq-highlight {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 20px;
+  border: 1px solid #e6e0d6;
+}
+
+.abb-faq-highlight > span {
+  color: #a48248;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* =========================================
+   FAQ ANSWER CONTENT
+========================================= */
+
+.abb-faq-answer-content {
+  padding: 0 20px 25px 75px;
+}
+
+.abb-faq-answer-content > p {
+  color: #6f737b;
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 0 0 12px;
+  padding: 0;
+}
+
+/* =========================================
+   FAQ LIST ITEMS
+========================================= */
+
+.abb-faq-points {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 15px;
+}
+
+.abb-faq-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 12px;
+  margin-bottom: 5px;
+  background: rgba(247, 245, 240, 0.8);
+  color: #555d67;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.abb-faq-bullet {
+  color: #a48248;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.abb-faq-point-label {
+  flex: 1;
+}
+
+.abb-faq-points li strong {
+  color: #18283d;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.abb-faq-answer-content .abb-faq-closing {
+  margin-top: 14px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 991px) {
+  .abb-faq-info,
+  .abb-faq-highlight {
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 576px) {
+  .abb-faq-info {
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .abb-faq-highlight {
+    padding: 13px 15px;
+  }
+
+  .abb-faq-highlight > span {
+    font-size: 30px;
+  }
+
+  .abb-faq-answer-content {
+    padding: 0 8px 22px 43px;
+  }
+
+  .abb-faq-answer-content > p {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .abb-faq-points li {
+    padding: 8px;
+    gap: 7px;
+    font-size: 12px;
+  }
+
+  .abb-faq-points li strong {
+    font-size: 12px;
+  }
+}
